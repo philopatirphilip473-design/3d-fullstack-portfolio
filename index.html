@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Visual Asset &amp; Technical Engineering Portfolio</title>
+<meta name="description" content="Portfolio of 3D environments, VFX and motion graphics in Blender, plus full-stack .NET, C# and SQL engineering.">
+<meta name="theme-color" content="#0b0c0d">
+<meta property="og:title" content="3D Visual Asset &amp; Technical Engineering Portfolio">
+<meta property="og:image" content="hero_render.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { ink: '#0b0c0d', panel: '#121315', edge: '#23252a', jade: '#2fc48d', mint: '#8ff0c4', orchid: '#b79cff', plum: '#7c5cff' },
+        fontFamily: { display: ['Syne', 'system-ui', 'sans-serif'], body: ['Manrope', 'system-ui', 'sans-serif'] }
+      }
+    }
+  };
+</script>
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, rgba(124, 92, 255, .18), transparent 60%),
+      radial-gradient(50rem 36rem at -10% 30%, rgba(143, 240, 196, .10), transparent 60%),
+      #0b0c0d;
+    color: #eceef0;
+  }
+  :focus-visible { outline: 2px solid #8ff0c4; outline-offset: 3px; border-radius: 6px; }
+
+  /* Viewer frames */
+  .frame { position: relative; border-radius: 28px; padding: 2px; isolation: isolate; width: 100%; }
+  .frame::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+    background: conic-gradient(from var(--a, 0deg), #7c5cff, #8ff0c4, #7c5cff);
+    animation: spin 9s linear infinite;
+    filter: drop-shadow(0 0 22px rgba(124, 92, 255, .45)) drop-shadow(0 0 30px rgba(143, 240, 196, .25));
+  }
+  @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes spin { to { --a: 360deg; } }
+  .frame-inner { border-radius: 26px; background: #0e0f12; overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
+  model-viewer, .fallback { width: 100%; height: 100%; display: block; }
+  model-viewer { --poster-color: transparent; --progress-bar-color: #8ff0c4; background: radial-gradient(circle at 50% 40%, #1d1836, #09090c 70%); }
+  .fallback { object-fit: contain; }
+  .hidden-el { display: none; }
+
+  .badge { border: 1px solid #2a2d33; background: rgba(18, 19, 21, .8); transition: border-color .2s, box-shadow .2s; }
+  .badge:hover { border-color: #8ff0c4; box-shadow: 0 0 14px rgba(143, 240, 196, 0.25); }
+
+  .card { background: #121315; border: 1px solid #23252a; transition: border-color .25s, box-shadow .25s; }
+  .card.v:hover { border-color: #9b7dff; box-shadow: 0 0 32px rgba(124, 92, 255, .22); }
+  .card.c:hover { border-color: #8ff0c4; box-shadow: 0 0 32px rgba(143, 240, 196, 0.16); }
+
+  .btn { transition: transform .15s, box-shadow .2s, background .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: linear-gradient(90deg, #2fc48d, #b79cff); color: #0a0b0d; }
+  .btn-primary:hover { box-shadow: 0 0 28px rgba(124, 92, 255, .45); }
+  .btn-ghost { border: 1px solid #2a2d33; }
+  .btn-ghost:hover { border-color: #8ff0c4; box-shadow: 0 0 20px rgba(143, 240, 196, 0.25); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .frame::before { animation: none; }
+    .btn, .card, .badge { transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+
+<body class="font-body antialiased">
+
+<header class="max-w-6xl mx-auto px-6 pt-8 flex items-center justify-between">
+  <a href="#top" class="font-display font-bold text-lg tracking-tight">Portfolio</a>
+  <nav class="flex gap-6 text-sm text-neutral-300">
+    <a href="#renders" class="hover:text-mint transition-colors">Renders</a>
+    <a href="#work" class="hover:text-mint transition-colors">Projects</a>
+    <a href="#contact" class="hover:text-mint transition-colors">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO: full-width, centered -->
+  <section class="w-full px-6 pt-20 pb-24 sm:pt-28 sm:pb-32 text-center">
+    <div class="mx-auto max-w-5xl">
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl xl:text-7xl leading-[1.05] tracking-tight text-white">
+        3D Visual Asset &amp; Technical Engineering Portfolio
+      </h1>
+      <p class="mt-8 text-lg sm:text-xl text-neutral-200 max-w-2xl mx-auto leading-relaxed">
+        I build 3D environments and motion graphics in Blender, then engineer the systems around them: web platforms in C# and SQL, and automation pipelines that keep media work moving.
+      </p>
+      <ul class="mt-10 flex flex-wrap justify-center gap-3" aria-label="Skills">
+        <li class="badge rounded-full px-5 py-2 text-sm text-orchid">Blender</li>
+        <li class="badge rounded-full px-5 py-2 text-sm text-orchid">3D</li>
+        <li class="badge rounded-full px-5 py-2 text-sm text-orchid">VFX</li>
+        <li class="badge rounded-full px-5 py-2 text-sm text-mint">.NET</li>
+        <li class="badge rounded-full px-5 py-2 text-sm text-mint">C#</li>
+        <li class="badge rounded-full px-5 py-2 text-sm text-mint">SQL</li>
+      </ul>
+      <div class="mt-12 flex flex-wrap justify-center gap-4">
+        <a href="#renders" class="btn btn-primary rounded-full px-7 py-3.5 font-semibold">See the renders</a>
+        <a href="#contact" class="btn btn-ghost rounded-full px-7 py-3.5 font-semibold text-white">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D RENDERS: one section, 2x2 grid -->
+  <section id="renders" class="max-w-6xl mx-auto px-6 pb-24 scroll-mt-8">
+    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight text-center">3D renders</h2>
+    <p class="mt-3 text-neutral-200 max-w-xl mx-auto text-center">Drag to rotate, scroll or pinch to zoom.</p>
+
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+      <div class="frame viewer-item">
+        <div class="frame-inner">
+          <model-viewer src="hero_model.glb" poster="hero_render.png" alt="Interactive 3D model. Drag to rotate, scroll or pinch to zoom." camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="100" shadow-intensity="1" exposure="1.05" loading="eager" reveal="auto"></model-viewer>
+          <img class="fallback hidden-el" src="hero_render.png" alt="Render of the hero 3D asset">
+        </div>
+      </div>
+      
+      <div class="frame viewer-item">
+        <div class="frame-inner">
+          <model-viewer src="2.glb" poster="2.png" alt="Interactive 3D model. Drag to rotate, scroll or pinch to zoom." camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="100" shadow-intensity="1" exposure="1.05" loading="eager" reveal="auto"></model-viewer>
+          <img class="fallback hidden-el" src="2.png" alt="Render of 3D asset 2">
+        </div>
+      </div>
+      
+            <div class="frame viewer-item">
+              <div class="frame-inner">
+                <model-viewer src="3.glb" poster="3.png" alt="Interactive 3D model. Drag to rotate, scroll or pinch to zoom." camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="100" shadow-intensity="1" exposure="1.05" loading="eager" reveal="auto"></model-viewer>
+                <img class="fallback hidden-el" src="3.png" alt="Render of 3D asset 3">
+              </div>
+            </div>
+      
+      <div class="frame viewer-item">
+        <div class="frame-inner">
+          <model-viewer src="1.glb" poster="1.png" alt="Interactive 3D model. Drag to rotate, scroll or pinch to zoom." camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="100" shadow-intensity="1" exposure="1.05" loading="eager" reveal="auto"></model-viewer>
+          <img class="fallback hidden-el" src="1.png" alt="Render of 3D asset 1">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="work" class="max-w-6xl mx-auto px-6 pb-24 scroll-mt-8">
+    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">Project breakdowns</h2>
+    <p class="mt-3 text-neutral-200 max-w-xl">Three projects across 3D, web engineering and automation.</p>
+
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+
+      <article class="card v rounded-2xl p-7 flex flex-col">
+        <div class="h-12 w-12 rounded-xl grid place-items-center bg-orchid/15 text-orchid" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
+        </div>
+        <h3 class="mt-5 font-display font-bold text-xl text-white">3D Environment &amp; Motion Graphics</h3>
+        <p class="mt-3 text-neutral-400 leading-relaxed flex-1">A fully modelled scene with animated elements, lit and rendered in Blender, then finished in compositing with glow, depth and color work.</p>
+        <ul class="mt-6 flex flex-wrap gap-2 text-xs text-orchid">
+          <li class="badge rounded-full px-3 py-1">Blender</li>
+          <li class="badge rounded-full px-3 py-1">Compositing</li>
+        </ul>
+      </article>
+
+      <article class="card c rounded-2xl p-7 flex flex-col">
+        <div class="h-12 w-12 rounded-xl grid place-items-center bg-mint/15 text-mint" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+        </div>
+        <h3 class="mt-5 font-display font-bold text-xl text-white">Full-Stack ASP.NET MVC Gym Platform</h3>
+        <p class="mt-3 text-neutral-400 leading-relaxed flex-1">A gym management web app built on the MVC pattern, with a relational SQL Server schema and Entity Framework Core handling data access.</p>
+        <ul class="mt-6 flex flex-wrap gap-2 text-xs text-mint">
+          <li class="badge rounded-full px-3 py-1">C#</li>
+          <li class="badge rounded-full px-3 py-1">EF Core</li>
+          <li class="badge rounded-full px-3 py-1">SQL Server</li>
+        </ul>
+      </article>
+
+      <article class="card v rounded-2xl p-7 flex flex-col">
+        <div class="h-12 w-12 rounded-xl grid place-items-center bg-orchid/15 text-orchid" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h10"/><path d="m17 4 3 2-3 2M17 16l3 2-3 2"/></svg>
+        </div>
+        <h3 class="mt-5 font-display font-bold text-xl text-white">Media Automation Pipeline</h3>
+        <p class="mt-3 text-neutral-400 leading-relaxed flex-1">A Python and FFmpeg workflow that batch-converts Opus audio files to MP3, replacing a slow manual step with one command.</p>
+        <ul class="mt-6 flex flex-wrap gap-2 text-xs text-orchid">
+          <li class="badge rounded-full px-3 py-1">Python</li>
+          <li class="badge rounded-full px-3 py-1">FFmpeg</li>
+          <li class="badge rounded-full px-3 py-1">Opus to MP3</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="max-w-6xl mx-auto px-6 pb-20 scroll-mt-8">
+    <div class="card rounded-3xl px-8 py-14 sm:px-14 text-center">
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">Have a project in mind?</h2>
+      <p class="mt-3 text-neutral-400 max-w-md mx-auto">Browse the code, check my freelance profile, or send a message.</p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-4 justify-center">
+        <!-- TODO: replace the three hrefs below with your real links -->
+        <a href="https://github.com/philopatirphilip473-design/3d-fullstack-portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-full px-7 py-3.5 font-semibold">View Source Code on GitHub</a>
+        <a href="https://www.behance.net/philopaphilip" target="_blank" rel="noopener noreferrer" class="btn btn-ghost rounded-full px-7 py-3.5 font-semibold text-white">Behance Profile</a>
+        <a href="philopatir.3d@example.com" class="btn btn-ghost rounded-full px-7 py-3.5 font-semibold text-white">Contact via Email</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="max-w-6xl mx-auto px-6 pb-10 text-sm text-center" style="color: white;">
+  <p>&copy; <span id="year">2026</span> Portfolio.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Each render falls back to its own PNG if its GLB fails or model-viewer can't load.
+  document.querySelectorAll('.viewer-item').forEach(function (item) {
+    var viewer = item.querySelector('model-viewer');
+    var img = item.querySelector('.fallback');
+    function useFallback() {
+      viewer.classList.add('hidden-el');
+      img.classList.remove('hidden-el');
+    }
+    viewer.addEventListener('error', useFallback);
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (!window.customElements || !customElements.get('model-viewer')) useFallback();
+      }, 4000);
+    });
+  });
+</script>
+</body>
+</html>
